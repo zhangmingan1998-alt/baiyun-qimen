@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html class="ui-mobile landscape min-width-240px min-width-320px min-width-480px min-width-768px min-width-1024px">
+  <head>
+    <script src="_pc_bridge.js"></script>
+
+    <title>白云奇门</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/ui-media.css">
+    <link rel="stylesheet" href="css/ui-base.css?5">
+    <link rel="stylesheet" href="css/ui-apple.css">
+    <link rel="stylesheet" href="css/iqm5.css" id="iqm5css">  
+  
+    <script src="js/zy_anim.js"> </script>
+    <script src="js/zy_control.js"> </script>
+ 	<script src="js/zy_tmpl.js"> </script>
+ 	<script  src="chd/c.js?1"></script><script  src="chd/show.js"></script>
+ 	<script src="js/ljqm.js?i"></script>
+    <script src="js/iqm9.js"></script>  
+        <script id="lj" src="js/iqm9.js?9"></script>
+    <script>
+    function loadScript(url){
+        var script = document.createElement('script');   // 创建script标签;
+        script.src = url;                 // 引入url;
+        document.getElementsByTagName('head')[0].appendChild(script);  // 将script引入<head>中;
+    }
+    
+    function reloadAbleJSFn(id,newJS)
+    {
+        var oldjs = null; 
+        var t = null; 
+        var oldjs = document.getElementById(id); 
+        if(oldjs) oldjs.parentNode.removeChild(oldjs); 
+        var scriptObj = document.createElement("script"); 
+        scriptObj.src = newJS; 
+        scriptObj.type = "text/javascript"; 
+        scriptObj.id   = id; 
+        document.getElementsByTagName("head")[0].appendChild(scriptObj);
+    }
+    
+    function test(){
+        var flag=document.getElementById("liujia").checked;
+        if(flag){  
+            reloadAbleJSFn("lj","js/iqm6j.js?9");      
+        }else{
+            reloadAbleJSFn("lj","js/iqm9.js?9");
+        }        
+    }
+ 	function slideHome(){		
+ 		
+		if (document.getElementById("page_1").style.display=="block") 
+ 			zy_slideImmediate("page_1","page_0");
+		else {
+			if (document.getElementById("page_2").style.display=="block") 
+				zy_slideImmediate("page_2","page_1");
+		}
+ 
+ 	}
+ 
+ 	function savePan(){
+ 		CheckExist();
+ 		
+ 	}
+ 	
+	
+	function openSave(){
+		if (document.getElementById("page_1").style.display=="block") {
+			//uexWindow.open('savepan', '0', 'savepan1.html', '3', '', '', 0x0);
+			document.getElementById("PANTYPE").innerHTML="<font color='#ffffff'><b>"+panpan+"</b></font>";
+			document.getElementById("SAVEPAN").innerHTML=document.getElementById('outboard').innerHTML;
+			document.getElementById("SAVEYIXING").innerHTML=document.getElementById('outboard1').innerHTML;
+			zy_slideImmediate("page_1","page_2");
+		}
+	}	
+	
+	function displayHOME(show) {
+		document.getElementById("HOMEBOTTON").style.display="block";
+	}
+ 	
+	function initStyle()
+	{
+		var nWidth=document.body.clientWidth/4;
+		var oControl= new Array("zxyears","digreetext");
+		if (nWidth>80){
+			for (var i=0;i<oControl.length;i++) {
+				var oYear=document.getElementById(oControl[i]);
+				oYear.style.width=nWidth+"px";
+			}
+		}
+		nWidth=document.body.clientWidth;
+		if (nWidth>=480 && nWidth<=540) {
+			var obj=document.getElementById("iqm5css")
+	        obj.href="css/iqm5i9.css";
+		}
+	}
+
+	function tranSH()
+	{
+		var digree=document.getElementById("digreetext");
+		digreev();
+		digree.value=(180+Math.floor(digree.value))%360;
+		drawAngle();
+	}
+
+	function digreev()
+	{
+		var digree=document.getElementById("digreetext");
+		digree.value=digree.value.replace(/[^0-9]/g,'');
+		digree.value=(Math.abs(digree.value)+360)%360;
+		
+	}
+	
+	function paizhaipan()
+	{
+		
+		var shanjushu;
+		shanjushu=ShanJu[duu];
+
+		digreev();
+		
+		var tY = Math.floor(document.getElementById("zxyears").value);
+		var tDu= Math.floor(document.getElementById("digreetext").value);
+		
+		var j = new Date();
+		panpan="宅"+tDu+"度"+strDate(j,true);
+
+		var duu=tDu;
+		if (duu>=0) {
+			duu=duu%360;
+			duu=Math.floor(duu/5);
+		}
+		var shanjushu;
+		shanjushu=ShanJu[Math.floor(duu/3)];
+
+		pp=shanxiangpaipan(tY,duu);
+		
+		
+		document.getElementById('outboard').innerHTML=pp;
+		
+		zy_slideImmediate("page_0","page_1");
+		uexWindow.evaluateScript('','1','displayHOME(true)');
+		
+		
+		document.getElementById('digreetext2').value=Math.floor(tDu/5)*5;
+		adjustJu();
+	}	
+	
+	function adjustJu()
+	{
+		
+		var pp="",i;
+		var j, k;j = new Date();k = j.getFullYear();
+		var ye=k;
+
+		if (document.getElementById("radioyear1").checked) ye=k+1;
+		if (document.getElementById("radioyear2").checked) ye=k+2;
+		var digree=document.getElementById("digreetext2");
+		digree.value=digree.value.replace(/[^0-9]/g,'');
+		digree.value=(Math.abs(digree.value)+360)%360;
+		var v=Math.floor(digree.value);
+		var otdu;
+		for (i=-30; i<31;i+=5){
+			otdu=Math.floor(((v+i+360)%360)/5);
+			pp+=shanxiangpaipan(ye,otdu);
+			pp+="<hr>";
+		}
+		
+		document.getElementById('outboard1').innerHTML=pp;
+	}
+	
+ 	zy_fix("header","footer",0,function()
+		{ 
+			/*请在此插入网页初始化代码*/	
+			//uexWindow.evaluateScript('','1','displayHOME()');
+			initStyle();	
+			drawCompass();
+	 		drawAngle();
+		});
+
+	</script>
+  </head>
+  <body class="ui-mobile-viewport" onload="initStyle();drawCompass();drawAngle();">
+   
+	<!--header开始-->
+	<div id="header" data-role="header"
+		class="ui-header ui-bar-a ui-header-fixed ui-bar-glass">
+		<h1 class="ui-title" tabindex="0" role="heading" aria-level="1">
+			白云奇门</h1>
+	
+	<div id="HOMEBOTTON" onclick="uexWindow.evaluateScript('','0','slideHome()')" data-role="button" class="ui-btn-left ui-btn-corner-all ui-btn  ui-btn-a ui-btn-icon-right  ui-shadow"> <span class="ui-btn-inner ui-btn-corner-all"> <span class="ui-btn-text">返回</span> <span class="ui-icon ui-icon-back ui-icon-shadow"></span></span></div> 
+	<div id="SAVEBUTTON" onclick="uexWindow.evaluateScript('','0','openSave()')" data-role="button" class="ui-btn-right ui-btn-corner-all ui-btn  ui-btn-a ui-btn-icon-right  ui-shadow"> <span class="ui-btn-inner ui-btn-corner-all"> <span class="ui-btn-text">保存</span> <span class="ui-icon ui-icon-gear ui-icon-shadow"></span></span></div> 
+	</div>
+	<!--header结束-->
+	
+
+
+<div id="page_0" class="ui-page ui-body-a ui-page-active" tabindex="0">
+<!--content开始-->
+<div  class="ui-content ui-body-b ui-fixed-top ui-fixed-bottom">
+<br>
+<li class=" ui-body-a  ui-corner-all  ui-li-static  ui-li">
+ <table width="100%"  border="0"  class="style3">
+  <tr >
+    <td  valign="bottom"  class="style3">
+ 	年：<select style="WIDTH: 80px" name=zxyears id="zxyears">
+           <script language=JScript> var j, k;j = new Date();k = j.getFullYear();for (i=1900;i<=2100;i++){document.write("<option value=" + i + (i == k ? " selected>" : ">") + i + "</option>");}</script>
+        </select> 
+    </td>
+    <td>
+         度数: <input name="text" type=text id="digreetext"  value="180" size=5   >
+    </td>
+  </tr>
+  </table>
+ <table width="100%"  border="0" >
+  <tr >
+    <td class="style3" width="50%" >
+    <div onclick="tranSH();" data-role="button" class=" ui-btn-corner-all ui-btn  ui-btn-b   ui-shadow "> <span class="ui-btn-inner ui-btn-corner-all"> <span class="style3" >山转向</span> </span></div> 
+    </td>
+    <td class="style3" >
+    <div onclick="drawAngle();" data-role="button" class=" ui-btn-corner-all ui-btn  ui-btn-b   ui-shadow"> <span class="ui-btn-inner ui-btn-corner-all"> <span class="ui-btn-text">标记</span> </span></div> 
+    </td>
+    </tr>
+ </table>
+ <INPUT type=checkbox name=liujia id=liujia onclick="test()" style="WIDTH: 18px">  <span>新盘式&nbsp;</span>   
+<table width="100%"  border="0" >
+<tr><td>
+
+	<div id="CONTENT" align="center"> 
+	<canvas id="myCanvas" width=50 height=50 onclick="drawAngle();">
+	Your browser does not support the canvas element.
+	</canvas>
+	 <div id="showdigree" class="style4" align="center"> </div>
+	</div>
+	<div onclick="paizhaipan()" data-role="button" class=" ui-btn-corner-all ui-btn  ui-btn-b   ui-shadow"> <span class="ui-btn-inner ui-btn-corner-all"> <span class="ui-btn-text style3">山向排盘</span> <span class="ui-icon ui-icon-arrow-r ui-icon-shadow"></span></span></div> 		
+</td></tr>
+<tr><td colspan=2>
+<div id="TABLEINPUT" style="padding-bottom:0;">
+<script>
+document.write(' <img src="data/sponse.png"  width="');
+var bodywidth1=document.getElementById("TABLEINPUT").offsetWidth;
+document.write(bodywidth1+'" height="');
+document.write(Math.floor(bodywidth1/480*123)+'">');
+</script>
+</div>
+</td></tr>
+</table>
+</li>		
+<button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:23%;" onclick="uexWindow.open('save', '0', 'c1.html', '2', '', '', 0x0);">坎一宫</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'c2.html', '2', '', '', 0x0);">坤二宫</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'c3.html', '2', '', '', 0x0);">震三宫</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'c4.html', '2', '', '', 0x0);">巽四宫</button></td><br>
+ <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:23%;" onclick="uexWindow.open('save', '0', 'c6.html', '2', '', '', 0x0);">乾六宫</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'c7.html', '2', '', '', 0x0);">兑七宫</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'c8.html', '2', '', '', 0x0);">艮八宫</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'c9.html', '2', '', '', 0x0);">离九宫</button><br>
+<button type ="button"  style="height:36px;background-color:#ff0000;color:#FFFFFF;font-size:10pt;width:23%;" onclick="uexWindow.open('save', '0', '010.html', '2', '', '', 0x0);">财运布局</button></td>
+	  <button type ="button"  style="height:36px;background-color:#ff0000;color:#FFFFFF;font-size:10pt;width:24%;" onclick="uexWindow.open('save', '0', '011.html', '2', '', '', 0x0);">官运布局</button></td>
+	  <button type ="button"  style="height:36px;background-color:#ff0000;color:#FFFFFF;font-size:10pt;width:24%;" onclick="uexWindow.open('save', '0', '012.html', '2', '', '', 0x0);">健康布局</button></td>
+<button type ="button"  style="height:36px;background-color:#ff0000;color:#FFFFFF;font-size:10pt;width:24%;" onclick="uexWindow.open('save', '0', '013.html', '2', '', '', 0x0);">感情布局</button></td>		   
+<br>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:23%;" onclick="uexWindow.open('save', '0', 'g1.html', '2', '', '', 0x0);">改向符</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'g2.html', '2', '', '', 0x0);">镇山符</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'g3.html', '2', '', '', 0x0);">解山符</button></td>
+	   <button type ="button" style="background-color:blue;color:#FFFFFF;font-size:14pt; width:24%;" onclick="uexWindow.open('save', '0', 'g4.html', '2', '', '', 0x0);">动土符</button>	   <br> <br> <br>
+</div>
+
+
+</div>
+<!--content结束-->
+</div>
+
+
+<div id="page_1" class="ui-page ui-body-a " tabindex="0" style="margin-top:20px;">
+
+<!--content开始-->
+<div class=" ui-body-a ui-fixed-top ui-fixed-bottom ">
+<!--块容器开始-->
+<div id="outboard" class="ui-bar ui-bar-d ">
+</div>
+<!--块容器结束-->
+
+<!--可折叠区域开始-->
+<div class="ui-collapsible-contain">
+<input type="checkbox" class="custom ui-hide" >
+<label onclick="zy_for(event,zy_fold)" class="ui-collapsible-heading ui-btn ui-btn-icon-left ui-shadow  ui-btn-a">
+<span class="ui-icon ui-icon-shadow ui-collapsible-icon"></span>
+<span class="ui-btn-inner ">
+<span class="ui-btn-text style3">【向角度选局】</span>
+</span>
+</label>
+<div  class="ui-collapsible-content2 ui-collapsible-content-collapsed" aria-hidden="false">
+<div class="ui-has-label">
+<table width="100%"> <tr><td class="style4" valign="bottom" colspan=2>
+<!--单选按钮开始-->
+<fieldset data-role="controlgroup" class="ui-controlgroup ui-controlgroup-horizontal">
+<input type="radio" name="radio-0" class="ui-hide" checked="checked" id="radioyear0" value=""><label onclick="zy_for(event);adjustJu();" class="ui-btn ui-label-staticwidth ui-radio-status ui-corner-left ui-btn-b"><span class="ui-btn-inner">  <span class="ui-btn-text">今年</span></span></label>
+<input type="radio" name="radio-0" class="ui-hide" id="radioyear1" value=""><label onclick="zy_for(event);adjustJu();" class="ui-btn ui-label-staticwidth ui-radio-status  ui-btn-b"><span class="ui-btn-inner">  <span class="ui-btn-text">明年</span></span></label>
+<input type="radio" name="radio-0" class="ui-hide" id="radioyear2" value=""><label onclick="zy_for(event);adjustJu();" class="ui-btn ui-label-staticwidth ui-radio-status ui-corner-right ui-controlgroup-last ui-btn-b"><span class="ui-btn-inner">  <span class="ui-btn-text">后年</span></span></label>
+</fieldset>
+<!--单选按钮结束-->
+</td></tr>
+<tr><td align="middle" class="style3">
+         度数: <input name="text" type=text id="digreetext2"  value="180" size=5 class="style4"  > 
+</td><td class="style4" width="50%">
+ <div onclick="adjustJu();" data-role="button" class=" ui-btn-corner-all ui-btn  ui-btn-a   ui-shadow"> <span class="ui-btn-inner ui-btn-corner-all"> <span class="ui-btn-text ">更改</span> </span></div>  
+</td>
+</tr></table>
+</div>
+<div id="outboard1" class="ui-bar ui-bar-d "></div></div>
+</div>
+<!--可折叠区域结束-->
+<script> sponser();</script>
+</div>
+
+<!--content结束-->
+
+</div>
+
+<div id="page_2" class="ui-page ui-body-a " tabindex="0">
+<!--content开始-->
+<div class=" ui-body-a ui-fixed-top ui-fixed-bottom style3 " align="left">
+
+<table width="100%"><tr><td>
+<div  onclick="savePan();" data-role="button" class=" ui-corner-all ui-btn  ui-btn-b ui-btn-icon-left  ui-shadow"> <span class="ui-btn-inner ui-corner-all"> <span class="ui-btn-text">保存记录</span> <span class="ui-icon ui-icon-plus ui-icon-shadow"></span></span></div> 
+
+</td></tr>
+<tr><td>
+<div id="PANTYPE" class="style3" align="center"> </div>
+</td></tr>
+<tr><td>
+<input placeholder="请输入主题" name="savetopic" id="savetopic"  type="text" value="" class="ui-input-text ui-body-null  ui-shadow-inset "/>
+</td></tr>
+<tr><td>
+<div class="ui-bar ui-bar-d headst" align="center" id="SAVEPAN"></div>
+</td></tr>
+<tr><td>
+<textarea placeholder="请输入说明" cols=5 name="savecontant" id="savecontant" class="ui-input-text ui-body-null  ui-shadow-inset ui-btn-a " style="margin-top: 0px; margin-bottom: 0px; height: 122px; "></textarea>
+</td></tr>
+<tr><td>
+<!--可折叠区域开始-->
+<div class="ui-collapsible-contain">
+<input type="checkbox" class="custom ui-hide" >
+<label onclick="zy_for(event,zy_fold)" class="ui-collapsible-heading ui-btn ui-btn-icon-left ui-shadow ui-corner-all ui-btn-a">
+<span class="ui-icon ui-icon-shadow ui-collapsible-icon"></span>
+<span class="ui-btn-inner ui-corner-all">
+<span class="ui-btn-text">移星换斗信息</span>
+</span>
+</label>
+<div class="ui-collapsible-content ui-collapsible-content-collapsed" aria-hidden="false">
+<div class="ui-bar ui-bar-d headset" align="center"  id="SAVEYIXING"></div>
+</div>
+</div>
+<!--可折叠区域结束-->
+</td></tr>
+</table>
+</div>
+<!--content结束-->
+</div>
+
+<!--footer开始-->
+<div id="footer" data-role="footer" class="ui-footer ui-bar-a ui-footer-fixed">
+<!--iPhone导航条开始-->
+<div class="ui-navbar ui-bar-a ui-nav-iphone ui-bar-glass">
+ <ul class="ui-grid-d">
+  <li class="ui-block-a" onclick="uexWindow.open('root', '0', 'index.html', '2', '', '', 0x0);"> <input type="radio"  name="radiof1" id="radio-f1a" class="ui-hide"><label  class="ui-btn ui-btn-icon-top"><span class="ui-icon ui-pic-info"></span><span class="ui-btn-inner"><span class="ui-btn-text">时盘</span></span></label></li>
+  <li class="ui-block-b"> <input type="radio" name="radiof1" id="radio-f1b" class="ui-hide" checked="checked"><label  class="ui-btn ui-btn-icon-top"><span class="ui-icon ui-pic-home"></span><span class="ui-btn-inner"><span class="ui-btn-text">宅盘</span></span></label></li>
+  <li class="ui-block-c" onclick="uexWindow.open('name', '0', 'name.html', '2', '', '', 0x0);"> <input type="radio" name="radiof1" id="radio-f1c" class="ui-hide"><label  class="ui-btn ui-btn-icon-top"><span class="ui-icon ui-pic-menu"></span><span class="ui-btn-inner"><span class="ui-btn-text">姓名</span></span></label></li>
+   <li class="ui-block-b" onclick="uexWindow.open('zhai', '0', 'zhai2.html', '2', '', '', 0x0);"> <input type="radio" name="radiof1" id="radio-f1b" class="ui-hide" ><label  class="ui-btn ui-btn-icon-top"><span class="ui-icon ui-pic-home"></span><span class="ui-btn-inner"><span class="ui-btn-text">穿壬</span></span></label></li>
+  <li class="ui-block-d" onclick="uexWindow.open('chd', '0', 'chd.html', '2', '', '', 0x0);"><input type="radio" name="radiof1" id="radio-f1d" class="ui-hide" ><label  class="ui-btn ui-btn-icon-top"><span class="ui-icon ui-pic-talk"></span><span class="ui-btn-inner"><span class="ui-btn-text">农历</span></span></label></li>
+  <li class="ui-block-e" onclick="uexWindow.open('save', '0', 'savepan.html', '2', '', '', 0x0);"> <input type="radio" name="radiof1" id="radio-f1e" class="ui-hide"><label  class="ui-btn ui-btn-icon-top"><span class="ui-icon ui-pic-set"></span><span class="ui-btn-inner"><span class="ui-btn-text">记录</span></span></label></li>
+</ul>
+</div>
+<!--iPhone导航条结束-->
+</div>
+
+<div id="xiangyi" style="display:none;">
+	<h2>
+		<div onclick="closeXingYi()" class="ui-btn-left ui-btn-corner-all ui-btn  ui-btn-a ui-btn-icon-right  ui-shadow" style="margin-left:-7px;margin-top:-7px;;float:left;">
+			<span class="ui-btn-inner ui-btn-corner-all" style="padding-top:5px;padding-bottom:5px;"><span class="ui-btn-text">返回</span> <span class="ui-icon ui-icon-back ui-icon-shadow"></span></span>
+		</div>
+		<span class="title"></span>
+	</h2>
+	<div class="xy_basic"></div>
+	<ul>
+		
+	</ul>
+</div> 
+<script>
+zy_init();
+</script>
+<div style="height:50px;"></div>
+</body>
+</html>

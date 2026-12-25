@@ -1,0 +1,67 @@
+
+.bkc {
+	background-color:#030;
+}
+.tableinfost {
+	font-size: 26px;
+	color: white;
+	text-decoration: none;
+	text-shadow: none;
+	font-weight: bold
+	
+}
+
+.tablegirdst {
+	font-size: 36px;
+}
+.tablegirdsel {
+	background-color:#ff80ff;
+	}
+.tablegirdstsm {
+	font-size: 22px;
+}
+.tableheadst {
+	font-size: 22px;
+}
+
+.holidyst {
+	color: #F00;
+}
+.caltabwidthst {
+	width: 70px;
+	font-size: 24 px;
+	text-align: center;
+}
+
+.todayColor {
+	WIDTH: 40px;
+	background-color: #F0F;
+	}
+	
+.timestyleex {
+	font-size: 24px;
+}
+
+
+select {font-size:24px;}
+select option {font-size:24px;}
+
+.calfirstsm {
+	font-size: 28px;
+	}
+.calfirstsmm {
+	font-size: 24px;
+	}	
+.calfirstbg {
+	
+	letter-spacing: 15px;
+	font-size:38px;
+	padding-top: 15px;
+	padding-bottom: 15px
+}
+.calfirstlg {
+	 font-size:60px;
+	 line-height:24px;
+	padding-top: 15px;
+	padding-bottom: 15px
+}

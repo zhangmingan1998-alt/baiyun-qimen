@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="_pc_bridge.js"></script>
+
+	<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=0.6667, user-scalable=no" />
+	<meta name="generator" content="NS Basic/App Studio 2.5.1.1$" />
+	<meta name="date" content="2012-09-12 13:40:35.870000" />
+	<meta name="version" content="2.3" />
+	<meta name="apple-mobile-web-app-capable" content="YES" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+	<meta name="copyright" content="Copyright 2011 zyyok.net " />
+	<link rel="apple-touch-icon" href="nsb/LauncherIcon57.png" />
+	<link href="nsb/1.css" rel="stylesheet">
+	<link href="nsb/2.css" rel="stylesheet">
+	<link href="nsb/3.css" rel="stylesheet">
+   <link rel="stylesheet" href="css/ui-media.css">
+    <link rel="stylesheet" href="css/ui-base.css?5">
+    <link rel="stylesheet" href="css/ui-apple.css">
+    <link rel="stylesheet" href="css/iqm5.css" id="iqm5css">  
+    <script src="js/zy_anim.js">
+    </script>
+    <script src="js/zy_control.js">
+    </script>
+ 	<script src="js/zy_tmpl.js">
+    </script>	
+	<script src="nsb/1.js"></script>
+	<script src="nsb/2.js"></script>
+	<script src="nsb/3.js"></script>
+	<script src="nsb/4.js"></script>
+	<title>白云奇门 · 奇门穿壬</title>
+	<style>
+		 * { touch-action: pan-y; } 
+	</style>
+</head>
+<body>
+	<div data-role="page" id="Page_qmcr1" class="qmcr_page" data-theme="c">
+		<!-- 奇门穿壬 -->
+		<form id="Form1" class="qmcr_form" action="" method="GET" onsubmit="return false;">
+			<div class="qmcr_plate"></div>
+			<label id="Label1" class="graytitle qmcr_label" >年：</label>
+			<label id="Label2" class="graytitle qmcr_label" >月：</label>
+			<label id="Label3" class="graytitle qmcr_label" >日：</label>
+			<label id="Label4" class="graytitle qmcr_label" >时：</label>
+			<label id="Label5" class="graytitle qmcr_label" >分：</label>
+<label id="Label6" class="graytitle" style="text-align:left; font-size:16px; font-family:helvetica; font-style:normal; font-weight:bold; color:black; background-color:transparent; font-family: 微软雅黑" >局：</label>
+		
+			<p class="newLabelp">农历换算</p>
+			<label id="newLabel1" class="newgraytitle qmcr_label" >年</label>
+			<label id="newLabel2" class="newgraytitle qmcr_label" >月</label>
+			<label id="newLabel3" class="newgraytitle qmcr_label" >日</label>
+			<label id="newLabel4" class="newgraytitle qmcr_label" ><input type="checkbox" id = "nlInput"> 闰月</label>
+
+		
+			<input type="button" id="Button1" class="qmcr_btn" name="" value="继续">
+			<input type="button" id="Button2" class="qmcr_btn" name="" value="重置">
+			<input type="button" id="newButton1" class="qmcr_btn" name="" value="换算">
+			
+			<div class="qmcr_bottom1">
+	<div v-on:click="fansui()" class="blodButton">
+				
+		</div>	
+	<td id ="t6" width = "33%" valign="bottom" align="left" bgcolor="#FFFFFF"> 
+            		<img src="lin.png" align="absmiddle"  width =100%></div> 
+			<script>
+				ComboBox("ComboBox1", "One,Two", "1,2", "", "font-size:16px");
+				ComboBox("ComboBox2", "One,Two", "1,2", "", "font-size:16px");
+				ComboBox("ComboBox3", "One,Two", "1,2", "", "font-size:16px");
+				ComboBox("ComboBox4", "One,Two", "1,2", "", "font-size:16px");
+				ComboBox("ComboBox5", "One,Two", "1,2", "", "font-size:16px");	
+ComboBox("ComboBox6", "One,Two", "1,2", "", "font-size:16px;font-family:微软雅黑")
+ComboBox("ComboBox7", "One,Two", "1,2", "", "font-size:16px;font-family:微软雅黑")
+				ComboBox("newComboBox1", "One,Two", "1,2", "", "font-size:16px");
+				ComboBox("newComboBox2", "One,Two", "1,2", "", "font-size:16px");
+				ComboBox("newComboBox3", "One,Two", "1,2", "", "font-size:16px");
+
+				TitleBar("TitleBar1", "白云奇门·穿壬", "leftnav", "rightnav", ", ", "记录", "", " style= class=black")
+			
+				
+			</script>
+		</form>
+
+	<!-- 奇门穿壬 选项-->
+		<form id="Form2" action="" class="qmcr_form" method="GET" onsubmit="return false;" >
+			<div class="qmcr_plate">
+			<label id="Label14" class="graytitle qmcr_label" >Label</label>
+			<label id="Label15" class="graytitle qmcr_label" >注册码:</label>
+			<input type="text" id="Text5" class="qmcr_text" name=""  autocorrect="on"  autocomplete="on"  autocapitalize="on" size="32"  maxlength="32"  value="" placeholder="Enter text here" >
+			<input type="button" id="Button5" class="qmcr_btn" name="" value="确定" style="display: block;">
+			<div id="HTMLview2_scroller" class=""  name="">
+				<div id="HTMLview2"></div>
+			</div>
+			</div>
+			<div id="Image4" ><!-- <img src="2.jpg"  height="114" width="305" name="Image4_img" style=" " usemap="Image4_map"/> --></div>
+			<script>
+				TitleBar("TitleBar2", "白云奇门·穿壬", "blueleftbutton", "", "返回", "Home,Right", " style=font-family: 微软雅黑; font-size: 14px class=black")		
+			</script>
+		</form>
+	
+		<form id="Form3" action="" method="GET" onsubmit="return false;" class="qmcr_form">
+			<div class="qmcr_plate">
+				<label id="Label17" class="graytitle qmcr_label" >第二步骤：请选择排盘参数</label>
+				<label id="Label16" class="graytitle qmcr_label" >Label</label>
+				<label id="Label7" class="graytitle qmcr_label" >年命：</label>
+				<label id="Label8" class="graytitle qmcr_label" >用神：</label>
+				<label id="Label9" class="graytitle qmcr_label" >性别：</label>
+				<label id="Label18" class="graytitle qmcr_label" >贵人：</label>
+			<!--  <input type="button" id="Button8" class="qmcr_btn" name="" value="八字"> -->
+				<input type="button" id="Button14" class="nsbbutton qmcr_btn" name="" value="奇门穿壬">
+				<input type="button" id="Button15" class="nsbbutton qmcr_btn" name="" value="奇门排盘">
+				<input type="button" id="Button16" class="nsbbutton qmcr_btn" name="" value="阴盘六壬"><br>
+			<div class="qmcr_bottom1">
+								<td id ="t6" width = "33%" valign="bottom" align="left" bgcolor="#FFFFFF"> 
+            		<img src="lin.png" align="absmiddle"  width =100%>	</div>	
+				<script>
+					ComboBox("ComboBox8", "One,Two", "1,2", "", "")
+					ComboBox("ComboBox9", "One,Two", "1,2", "", "")
+					ComboBox("ComboBox10", "One,Two", "1,2", "", "")
+					ComboBox("ComboBox11", "One,Two", "1,2", "", "")
+				</script>
+			</div>
+			<script>
+				TitleBar("TitleBar3", "白云奇门·穿壬", "", "leftnav", "rightnav", "返回", " style= class=black");
+			</script>
+			
+		</form>
+
+		<!-- 记录 -->
+		<form id="Form4" action="" method="GET" onsubmit="return false;" class="qmcr_form">
+			<input type="button" id="Button11" class="qmcr_btn nsbbutton" name="" value="删除记录">
+			<input type="button" id="Button12" class="qmcr_btn nsbbutton" name="" value="保存修改">
+			<input type="button" id="Button13" class="qmcr_btn nsbbutton" name="" value="复       盘">
+			<script>
+				TitleBar("TitleBar4", "记录管理", "blueleftbutton", "", "返回", "", " style=font-family: 微软雅黑; font-size: 14px class=black");
+				MultiInput("mi1", 4, "bigfield", "", "", "text,text,text", "", " style='left:50%;'")
+			</script>
+		</form>
+		
+		<!-- 显示 -->
+		<form id="Form5" action="" method="GET" onsubmit="return false;" class="qmcr_form">
+			<div id="HTMLview1_scroller" class="qmcr_hvscroll" name="">
+				<div id="HTMLview1" class="qmcr_hv">
+				</div>
+			</div>
+			<script>TitleBar("TitleBar8", "白云奇门·穿壬", "leftnav", "rightnav", "返回,转宫", "保存", " style= class=black")</script>
+		</form>
+
+		<!-- 记录-清空数据 -->
+		<form id="Form6" action="" method="GET" onsubmit="return false;" class="qmcr_form">
+			<input type="button" id="Button10" class="qmcr_btn nsbbutton" name="" value="清空所有数据">
+			<script>
+				TitleBar("TitleBar6", "记录管理", "leftnav", "", "返回", "", " style= class=black")
+				iMenuNumberTitleDescArrow("im1", "", "", "", "style=")
+			</script>
+		</form>
+
+		<!-- 山向 -->
+		<form id="Form7" action="" method="GET" onsubmit="return false;" class="qmcr_form">
+			<div class="qmcr_plate">
+				<label id="Label21" class="graytitle qmcr_label" >流年：</label>
+				<label id="Label22" class="graytitle qmcr_label" >方向：</label>
+				<label id="Label23" class="graytitle qmcr_label" >用局：</label>
+				<label id="Label24" class="graytitle qmcr_label" >干支：</label>
+				<input type="button" id="Button6" class="qmcr_btn" name="" value="确定">
+				<input type="button" id="Button7" class="qmcr_btn" name="" value="重置">
+				<div id="qd" class="radiobutton"><span class="name">启动干支模式</span><input type="radio" class="" style="" title="启动干支模式" name="qd"/></div>
+			<div class="qmcr_bottom1">
+				<img src="lin.png"  height="82" width="300" name="Image1_img"></div>
+				<script>
+					ComboBox("ComboBox12", "One,Two", "1,2", "", "")
+					ComboBox("ComboBox13", "One,Two", "1,2", "", "")
+					ComboBox("ComboBox14", "One,Two", "1,2", "", "")
+					ComboBox("ComboBox15", "One,Two", "1,2", "", "")
+				</script>
+			</div>
+			<script>TitleBar("TitleBar7", "山向奇门", "", "bluerightbutton", "", "返回", " style= class=black")</script>
+		</form>
+
+		<!-- 保存 -->
+		<form id="Form8" action="" method="GET" onsubmit="return false;" class="qmcr_form">
+			<input type="button" id="Button9" class="qmcr_btn nsbbutton" name="" value="保存资料">
+			<script>
+				MultiInput("mi2", 3, "bigfield", "事体,时间,论断", "", "", "", " style=  ")
+				TitleBar("TitleBar9", "保存", "leftnav", "", "返回", "", " style= class=black")
+			</script>
+		</form>
+	</div>
+
+	<script src="nsb/dqm1.js"></script>
+</body>
+
+</html>

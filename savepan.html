@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html class="ui-mobile landscape min-width-240px min-width-320px min-width-480px min-width-768px min-width-1024px">
+  <head>
+    <script src="_pc_bridge.js"></script>
+
+    <title>
+    	白云奇门 - 浏览记录
+    </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/ui-media.css">
+    <link rel="stylesheet" href="css/ui-base.css?5">
+    <link rel="stylesheet" href="css/ui-apple.css">
+    <script src="js/zy_anim.js">
+    </script>
+    <script src="js/zy_control.js">
+    </script>
+ 	<script src="js/zy_tmpl.js">
+    </script>
+    <script src="js/zy_json.js">
+    </script>
+  	<link rel="stylesheet" href="css/iqm5.css" id="iqm5css">
+  	<script src="js/ljqm.js?b"></script>
+    <script src="js/iqm.js"></script>
+   <script>
+	zy_fix("header",null,0,function()
+			{ 
+				/*请在此插入网页初始化代码*/	
+		  document.getElementById("SHOWID").style.display="none";
+		　uexWidgetOne.cbError= function(inOpId,inErrorCode,inErrorDes){
+		　　　　　　alert(inErrorDes);　}
+			});
+
+  
+   var openpath = "wgt://data";
+ 	function open2callback(opId,dataType,data){
+ 		if (data!=0) { alert("文件无法打开!"); return }
+ 		uexFileMgr.cbReadFile=read2callback;
+ 		uexFileMgr.readFile(1,-1);
+ 	}
+ 	
+ 	function read2callback(opId,dataType,data){
+ 		if (dataType!=0) { alert("文件读取错误!"); uexFileMgr.closeFile(1); return }
+ 		var str=data;
+ 		uexFileMgr.closeFile(1);
+ 		
+		var controls=new Array ("PANTYPE","savetopic","SAVEPAN","savecontant","SAVEYIXING");
+		var ns1,ns2;
+		var str1;
+		for (var i=0;i<5;i++) {
+	 	    ns1=str.indexOf('<div>'); 
+	 	    if (ns1==-1) { alert("文件非法!"); return;}
+	 	    
+	 	    str=str.substring(ns1+5)
+	 	    ns2=str.indexOf('</div>');
+	 	    if (ns2==-1)  { alert("文件非法!"); return;}
+	 	    
+	 	    var str1=str.substring(0,ns2);
+	 	    if (i%2==0)  document.getElementById(controls[i]).innerHTML = str1;
+	 	    else  document.getElementById(controls[i]).value = str1;
+	 	    
+	 	    str=str.substring(ns2+1);
+	 	    panpan=document.getElementById(controls[0]).innerHTML;   
+		}
+		
+ 	}
+ 	
+ 	function closeWindow() {
+ 		uexWindow.close(-1);
+ 	}
+ 	
+ 	function deleteExist(){
+ 		var key = document.querySelector("#PANTYPE").innerHTML;
+ 		key = getStorageKey(key);
+ 		localStorage.removeItem(key);
+ 		
+ 		document.querySelector("#PANTYPE").innerHTML="";
+	  	document.getElementById("savetopic").value="";
+		document.getElementById("SAVEPAN").innerHTML="";
+		document.getElementById("savecontant").value="";
+		document.getElementById("SAVEYIXING").innerHTML="";
+ 	}
+　　function deletecallback(opId,dataType,data){
+ 		if(dataType==2 && data==0){
+ 		　　　alert("删除记录"+panpan+" 成功");
+ 		　}
+ 		else {alert ("无法删除记录"); return;}
+ 	}
+ 	
+ 	function saveExist(){
+ 		panpan=document.querySelector("#PANTYPE").innerHTML;
+	   	if (panpan=="") {alert ("无记录保存"); return;}
+	   	doSave(panpan);	   			
+ 	}
+
+	</script>
+  </head>
+ <body class="ui-mobile-viewport" >
+<!--header开始-->
+<div id="header" data-role="header" class="ui-header ui-bar-a ui-header-fixed ui-bar-glass">
+          <h1 class="ui-title" tabindex="0" role="heading" aria-level="1">
+             浏览保存的记录
+         </h1> 
+         
+ <div onclick="uexWindow.evaluateScript('','0','closeWindow()')" class="ui-btn ui-btn-limit ui-btn-left ui-btn-iphone      "> <div class="ui-btn-apple-al"><div class="ui-btn-apple-ar"><div class="ui-btn-apple-ac"> <span class="ui-btn-inner "> <span class="ui-btn-text">返回</span>  <span class="ui-icon ui-icon-back ui-icon-shadow"></span></span>  </div></div></div></div> 
+ </div>
+<!--header结束-->
+
+<div id="page_0" class="ui-page ui-body-a ui-page-active" tabindex="0">
+<!--content开始-->
+<div id="PAGE1CONT" class=" ui-body-a ui-fixed-top ui-fixed-bottom " align="center" style="margin-top:35px;">
+
+<div></div><span id="SHOWID" ></span>
+<table width="100%"><tr><td>
+<div  onclick="explore();" data-role="button" class=" ui-corner-all ui-btn  ui-btn-b ui-btn-icon-left  ui-shadow"> <span class="ui-btn-inner ui-corner-all"> <span class="ui-btn-text">打开记录</span> <span class="ui-icon ui-icon-plus ui-icon-shadow"></span></span></div> 
+
+</td></tr>
+<tr><td>
+<div id="PANTYPE" class="style3" align="center"> </div>
+</td></tr>
+<tr><td>
+<input placeholder="请输入主题" name="savetopic" id="savetopic"  type="text" value="" class="ui-input-text ui-body-null  ui-shadow-inset "/>
+</td></tr>
+<tr><td>
+<div class="ui-bar ui-bar-d headst" align="center" id="SAVEPAN"></div>
+</td></tr>
+<tr><td>
+<textarea placeholder="请输入说明" cols=5 name="savecontant" id="savecontant" class="ui-input-text ui-body-null  ui-shadow-inset ui-btn-a " style="margin-top: 0px; margin-bottom: 0px; height: 122px; "></textarea>
+</td></tr>
+<tr><td>
+<!--可折叠区域开始-->
+<div class="ui-collapsible-contain">
+<input type="checkbox" class="custom ui-hide" >
+<label onclick="zy_for(event,zy_fold)" class="ui-collapsible-heading ui-btn ui-btn-icon-left ui-shadow ui-corner-all ui-btn-a">
+<span class="ui-icon ui-icon-shadow ui-collapsible-icon"></span>
+<span class="ui-btn-inner ui-corner-all">
+<span class="ui-btn-text">移星换斗信息</span>
+</span>
+</label>
+<div class="ui-collapsible-content ui-collapsible-content-collapsed" aria-hidden="false">
+<div class="ui-bar ui-bar-d headset" align="center"  id="SAVEYIXING"></div>
+</div>
+</div>
+<!--可折叠区域结束-->
+</td></tr>
+<tr><td></table>
+<table width="100%"><tr><td>
+<div onclick="deleteExist();" data-role="button" class=" ui-corner-all ui-btn  ui-btn-c   ui-shadow"> <span class="ui-btn-inner ui-corner-all"> <span class="ui-btn-text">删除记录 </span> </span></div> 
+</td>
+<td>
+<div onclick="saveExist();" data-role="button" class=" ui-corner-all ui-btn  ui-btn-a   ui-shadow"> <span class="ui-btn-inner ui-corner-all"> <span class="ui-btn-text">重新保存</span> </span></div> 
+
+</td></tr>
+</table>
+</div>
+<!--content结束-->
+</div>
+<div id="xiangyi" style="display:none;">
+	<h2>
+		<div onclick="closeXingYi()" class="ui-btn-left ui-btn-corner-all ui-btn  ui-btn-a ui-btn-icon-right  ui-shadow" style="margin-left:-7px;margin-top:-7px;;float:left;">
+		<span class="ui-btn-inner ui-btn-corner-all" style="padding-top:5px;padding-bottom:5px;"><span class="ui-btn-text">返回</span> <span class="ui-icon ui-icon-back ui-icon-shadow"></span></span>
+	</div>
+	<span class="title"></span></h2>
+	<div class="xy_basic"></div>
+	<ul>
+		
+	</ul>
+</div>
+<div style="height:50px;"></div>
+<div id="keLiContainer" style="display:none;">
+	<div class="title">记录列表</div>
+	<div class="list"></div>
+</div> 
+<style>
+#keLiContainer{
+	position:absolute;
+	left:0;
+	top:0;
+	width:100%;
+	z-index:9999;
+	border:1px solid #d3d3d3;
+	background-color:white;
+	
+	padding:0;
+	margin:0;
+}
+#keLiContainer div.title{
+	text-align:center;
+	padding:10px 0;
+	background-color:black;
+	font-weight:bold;
+	color:white;
+}
+#keLiContainer p{
+	border-bottom:1px solid #d3d3d3;
+	padding:10px 10px;
+	margin:0;
+}
+</style>
+<script>
+var bkLayers=[];
+function explore(){
+	  var list="";
+	  for(var i=0;i<localStorage.length;++i){
+		  var key = localStorage.key(i);
+		  if (key.indexOf("KELI_RECORD_")!=0){
+			  continue;
+		  }
+		  
+		  var jsonStr = localStorage.getItem(key);
+		  var jo=JSON.parse(jsonStr);
+		  list+="<p>"+jo.key+"</p>";
+	  }
+	  if (list!=''){
+		  var keLiContainer=document.querySelector("#keLiContainer");
+		  var listDom = keLiContainer.querySelector("div.list");
+		  listDom.innerHTML=list;
+		  var h = document.body.offsetHeight;
+		  keLiContainer.style.height = h+"px";
+		  keLiContainer.style.display='';
+		  
+		  var pp = listDom.querySelectorAll("p");
+		  for(var i=0;i<pp.length;++i){
+			  var p = pp[i];
+			  p.onclick=function(){
+				  var key = getStorageKey(this.innerHTML);
+				  var jsonStr = localStorage.getItem(key);
+				  showRecord(jsonStr);
+				  keLiContainer.style.display='none';
+			  }
+		  }
+		  
+		  bkLayers=[];
+		  document.body.childNodes.forEach(function(e){
+		  	if(e==keLiContainer)return;
+		  	if (!e.style || e.style.display == 'none')return;
+		  	
+		  	e.style.display='none';
+		  	bkLayers.push(e);
+		  });
+	  }
+}
+function showRecord(jsonStr){
+ 	var jo=JSON.parse(jsonStr);
+ 	document.querySelector("#PANTYPE").innerHTML=jo.key;
+ 	document.getElementById("savetopic").value=jo.saveTopic;
+	document.getElementById("SAVEPAN").innerHTML=jo.paiPan;
+	document.getElementById("savecontant").value=jo.contant;
+	var e=document.getElementById("SAVEYIXING");
+	e.innerHTML=jo.yxhd;
+	e.parentNode.classList.remove('ui-collapsible-content-collapsed');
+	
+	bkLayers.forEach(function(e){
+		e.style.display='';
+	});
+	bkLayers=[];
+	
+	paipanCallback();
+}
+</script>
+  </body>
+   <script>
+   function initStyle(){
+		var nWidth=document.body.clientWidth;
+		if (nWidth>=480 && nWidth<=540) {
+			var obj=document.getElementById("iqm5css")
+	        obj.href="css/iqm5i9.css";
+		}
+	}
+   initStyle();
+	zy_init();
+   </script>
+</html>

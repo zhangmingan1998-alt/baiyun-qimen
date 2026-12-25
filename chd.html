@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html class="ui-mobile landscape min-width-240px min-width-320px min-width-480px min-width-768px min-width-1024px">
+  <head>
+    <script src="_pc_bridge.js"></script>
+
+    <title>白云奇门 - 万年历</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/ui-media.css">
+    <link rel="stylesheet" href="css/ui-base.css?5">
+    <link rel="stylesheet" href="css/ui-apple.css">
+    <link rel="stylesheet" href="css/chd.css" id="chdcss">
+
+
+    <script src="js/zy_anim.js">
+    </script>
+    <script src="js/zy_control.js">
+    </script>
+ 	<script src="js/zy_tmpl.js">
+    </script>
+    <script src="js/zy_json.js">
+  </script>
+
+	<script  src="chd/show.js"></script>
+	<script  src="chd/c.js"></script>
+    <script>
+ 	function GanZhiChange(){
+ 		bDspGanZhi=1-bDspGanZhi;
+ 		var gz=document.getElementById("BGANZHI");
+ 		if( 0==bDspGanZhi ) gz.innerHTML="干支"
+ 		else gz.innerHTML="农历";
+ 		
+ 		changeCld();
+	
+ 	}
+
+	</script>
+  </head>
+  <body class="ui-mobile-viewport" >
+   
+<div id="page_0" class="ui-page ui-body-a ui-page-active" tabindex="0">
+<form name=CLD>
+<div id="header" data-role="header" class="ui-header ui-bar-a ui-bar-glass " >
+<div onclick="uexWindow.close()" class="ui-btn ui-btn-limit ui-btn-left ui-btn-iphone      "> <div class="ui-btn-apple-al"><div class="ui-btn-apple-ar"><div class="ui-btn-apple-ac"> <span class="ui-btn-inner "> <span class="ui-btn-text">返回</span>  <span class="ui-icon ui-icon-back ui-icon-shadow"></span></span>  </div></div></div></div> 
+<h1 class="ui-title" tabindex="0" role="heading" aria-level="1">白云奇门·万年历
+<script>
+function testDate(){
+	var date = new Date(1996,6,15);
+	var d = new Lunar(date);
+	
+	alert(d.year+":"+d.month+":"+d.day);
+	
+}
+</script>
+</h1> 
+<div  onclick="GanZhiChange()" class="ui-btn ui-btn-limit ui-btn-right ui-btn-iphone      "> <div class="ui-btn-apple-nl"><div class="ui-btn-apple-nr"><div class="ui-btn-apple-nc"> <span class="ui-btn-inner "> <span id="BGANZHI" class="ui-btn-text">干支</span>  </span>  </div></div></div></div> 
+
+</div>
+<div class=" ui-body-a  ">
+<!--块容器开始-->
+<div class=" ui-bar-d">
+
+<table width="100%" border="0" align="center" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+
+    <tr>
+      <td valign="middle" align="center"><table border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td valign="top"><table border="1" cellspacing="0"  bordercolorlight="#000000"bordercolordark="#FFFFFF" bgcolor="#F0E6DF">
+              <tr>
+                <td  colspan=7 align="left" bgcolor="#993300"><div class="tableinfost">查看
+                  <select name=SY onChange=changeCld() style="WIDTH: 80px">
+                  <script> 
+	var j, k;j = new Date();k = j.getFullYear();for(i=1900;i<2101;i++){document.write("<option value=" + i + (i == k ? " selected>" : ">") + i + "</option>");}
+	</script>
+                  </select>
+                  年
+               <select name=SM onChange=changeCld() style="WIDTH: 50px">
+               <SCRIPT> var j, k;j = new Date();k = j.getMonth()+1;for (i=1;i<=12;i++){document.write("<option value=" + i + (i == k ? " selected>" : ">") + i + "</option>")}</SCRIPT>
+               </select>
+                  月     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span id=YMBG > <br>
+                  </span></div></td>
+              </tr>
+              <tr align=middle bgcolor=#BEBEBE >
+                <td class="caltabwidthst"><font color="RED">日</font></td>
+                <td class="caltabwidthst" ><font color="#408080">一</font></td>
+                <td class="caltabwidthst"><font color="#408080">二</font></td>
+                <td class="caltabwidthst"><font color="#408080">三</font></td>
+                <td class="caltabwidthst"><font color="#408080">四</font></td>
+                <td class="caltabwidthst"><font color="#408080">五</font></td>
+                <td class="caltabwidthst"><font color="RED">六</font></td>
+              </tr>
+                    <script src="chd/style.js"></script>
+			  <tr>
+                <td colspan=8><table border="0" width=100% cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td align="center"><table border="0" cellpadding="5" cellspacing="3" width="100%">
+                          <tr>
+                            <td><table border="0" cellpadding="0" cellspacing="0" width="100%" class="timestyleex">
+                                <tr>
+                                  <td align="left" width="10%" nowrap><script>document.write("\u65F6\u8FB0\uFF1A");</script></td>
+                                  <td align="left" width="90%"><span id=sg3></span></td>
+                                </tr>
+                                <tr>
+                                	<td align="left"></td>
+                                  <td align="left"><span id=tim></span></td>
+                                </tr>
+                                <tr>
+                                	<td align="left" width="10%" nowrap><script>document.write("<FONT color=#FF8C1A>\u5409</font><FONT color=#0000A0>\u51F6</font>\uFF1A");</script></td>
+                                  <td align="left" width="90%"><span id=sg4></span></td>
+                                </tr>
+                              </table></td>
+                          </tr>
+                        </table></td>
+                    </tr>
+                  </table></td>
+              </tr>
+
+            </table>
+		</td>
+		</tr>
+		</table>
+		</td>
+		</tr>
+
+</table>
+</div>
+<!--块容器结束-->
+
+<!--可折叠区域开始-->
+<div class="ui-collapsible-contain">
+<input type="checkbox" class="custom ui-hide" >
+<label onclick="zy_for(event,zy_fold)" class="ui-collapsible-heading ui-btn ui-btn-icon-left ui-shadow ui-btn-corner-all ui-btn-a">
+<span class="ui-icon ui-icon-shadow ui-collapsible-icon"></span>
+<span class="ui-btn-inner ui-btn-corner-all">
+<span class="ui-btn-text">详细信息</span>
+</span>
+</label>
+<div class="ui-collapsible-content ui-collapsible-content-collapsed" aria-hidden="false">
+<!--块容器开始-->
+<div class="ui-bar ui-bar-d" align="center">
+<span id="sg"  >sg</span>
+</div>
+<!--块结束 -->
+</div>
+</div>
+<!--可折叠区域结束-->
+<script>
+function sponser(){
+	document.write('<div  align="center" width="100%"  id="TABLEINPUT" width="100%">');
+	document.write(' <img src="data/sponse.png"  width="');
+	var bodywidth1=Math.floor(document.body.clientWidth*9/10);
+	document.write(bodywidth1+'" height="');
+	document.write(Math.floor(bodywidth1/480*123)+'">');
+	document.write('</div>');
+}
+sponser();
+</script>
+
+</div>
+</form>
+
+</div>
+<!--   End of Page_0 -->
+
+  </body>
+   <script>
+
+   drawCld(tY,tM);
+   
+   function initwithdate()
+   {
+	   var j = new Date();
+	   var d = j.getDate();
+	   var i;
+	   for (i=0;i<42;i++) {
+		   var sObj=eval('SD'+ i);
+		   if(sObj.innerHTML!='') {
+		      if (d == Math.floor(sObj.innerHTML)) break;
+		   }
+	   }
+	   if (i<42) mOvr(i);
+   }
+   initwithdate();
+   
+  function initStyle(){
+		var nWidth=document.body.clientWidth;
+		if (nWidth>=480 && nWidth<=540) {
+			var obj=document.getElementById("chdcss")
+	        obj.href="css/chdi9.css";
+		}
+	   
+   }
+   initStyle();
+    
+   
+   zy_init();
+   </script>
+</html>
